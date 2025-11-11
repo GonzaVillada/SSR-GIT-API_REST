@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Tareas</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>📝 Lista de Tareas (SSR con Node.JS + PHP API REST)</h1>
+
+  <ul>
+    <% if (tareas.length > 0) { %>
+      <% tareas.forEach(t => { %>
+        <li>
+          <%= t.nombre %> 
+          <% if (t.completada) { %>
+            ✅
+          <% } else { %>
+            ⏳
+          <% } %>
+        </li>
+      <% }) %>
+    <% } else { %>
+      <p>No hay tareas disponibles</p>
+    <% } %>
+  </ul>
+
+  <!-- FORMULARIO PARA AGREGAR TAREAS -->
+  <form id="formTarea">
+    <input type="text" id="nuevaTarea" placeholder="Nueva tarea" required>
+    <button type="submit">Agregar</button>
+  </form>
+
+
+
+  <script src="/script.js"></script>
+</body>
+</html>

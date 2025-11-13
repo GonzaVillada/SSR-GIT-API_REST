@@ -6,7 +6,7 @@ use MiladRahimi\PhpRouter\Router;
 use Laminas\Diactoros\Response\JsonResponse;
 
 header("Access-Control-Allow-Origin: *");
-header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
+header("Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With");
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
@@ -25,6 +25,13 @@ $router->get('/tareas',[tareasController::class,'obtenerTareas']);
 
 
 $router->post('/tareas',[tareasController::class,'cargarTarea']);
+
+
+$router->delete('/tareas/{id}',[tareasController::class,'eliminarTarea']);
+
+
+$router->patch('/tareas/{id}',[tareasController::class,'actualizarEstadoTarea']);
+
 
 
 $router->dispatch();
